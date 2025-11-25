@@ -90,21 +90,21 @@ const DataScatterPlot: React.FC<Props> = ({ data, currentFoldIndex, folds, userM
           <ReferenceLine x={50} stroke="#1e293b" strokeDasharray="3 3" />
           <ReferenceLine y={50} stroke="#1e293b" strokeDasharray="3 3" />
 
-          {/* User Decision Boundary */}
-          <ReferenceLine 
-            segment={linePoints} 
-            stroke="#f59e0b" 
-            strokeWidth={3} 
-            strokeDasharray="10 5"
-            isFront={true}
-          />
-          
           <Scatter name="Data Points" data={data} animationDuration={300}>
             {data.map((entry, index) => {
               const style = getPointStyle(entry);
               return <Cell key={`cell-${index}`} fill={style.fill} opacity={style.opacity} />;
             })}
           </Scatter>
+
+          {/* User Decision Boundary */}
+          <ReferenceLine 
+            segment={linePoints} 
+            stroke="#f59e0b" 
+            strokeWidth={3} 
+            strokeDasharray="10 5"
+          />
+          
         </ScatterChart>
       </ResponsiveContainer>
       

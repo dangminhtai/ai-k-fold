@@ -1,11 +1,23 @@
 import { GoogleGenAI } from "@google/genai";
 import { FoldResult } from "../types";
 
-const GEMINI_API_KEY = process.env.API_KEY || '';
+// Hàm lấy API Key an toàn, tránh crash nếu process không tồn tại trên browser
+const getApiKey = () => {
+  try {
+    if (typeof process !== 'undefined' && process.env) {
+      return process.env.API_KEY || '';
+    }
+  } catch (e) {
+    console.warn("Môi trường không hỗ trợ process.env");
+  }
+  return '';
+};
+
+const GEMINI_API_KEY = getApiKey();
 
 export const analyzeResults = async (results: FoldResult[], k: number): Promise<string> => {
   if (!GEMINI_API_KEY) {
-    return "Vui lòng cung cấp API Key để sử dụng tính năng phân tích AI.";
+    return "Chưa cấu hình API Key. Vui lòng thêm biến môi trường API_KEY trong cài đặt Vercel.";
   }
 
   const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
@@ -38,6 +50,6 @@ export const analyzeResults = async (results: FoldResult[], k: number): Promise<
     return response.text || "AI đang bận đi farm quái, thử lại sau nhé!";
   } catch (error) {
     console.error("Gemini Error:", error);
-    return "Mất kết nối với máy chủ AI. Vui lòng kiểm tra lại mạng.";
+    return "Mất kết nối với máy chủ AI. Vui lòng kiểm tra lại mạng hoặc API Key.";
   }
 };
